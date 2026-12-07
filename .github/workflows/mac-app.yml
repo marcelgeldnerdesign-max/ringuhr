@@ -1,0 +1,40 @@
+name: Mac-App bauen
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, "mac/**", .github/workflows/mac-app.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: App bauen (Apple Silicon + Intel)
+        env:
+          VERSION: "1.${{ github.run_number }}"
+          BUILD: "${{ github.run_number }}"
+        run: ./mac/build.sh
+
+      - name: Als Build-Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ringuhr-mac
+          path: |
+            mac/dist/Ringuhr.dmg
+            mac/dist/Ringuhr-mac.zip
+
+      - name: Als Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="mac-v1.${{ github.run_number }}"
+          gh release create "$TAG" mac/dist/Ringuhr.dmg mac/dist/Ringuhr-mac.zip \
+            --target "$GITHUB_SHA" --latest \
+            --title "Ringuhr für Mac 1.${{ github.run_number }}" \
+            --notes "Ringuhr als Mac-App (Apple Silicon und Intel, ab macOS 11). Ringuhr.dmg herunterladen, öffnen und Ringuhr in den Programme-Ordner ziehen. Beim ersten Start warnt macOS, weil die App nicht bei Apple registriert ist: siehe Anleitung im README."
