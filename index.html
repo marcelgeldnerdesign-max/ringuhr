@@ -16,11 +16,11 @@
 :root{color-scheme:dark;--acc:#ff4f00}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#6f7378;color:#f1efe9;font:16px/1.4 Geist,system-ui,sans-serif;overflow:hidden}
+body{background:#141517;color:#f1efe9;font:16px/1.4 Geist,system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0 0 var(--bar) 0}
 #scene,#c{position:absolute;inset:0;width:100%;height:100%;display:block}
 :root{--bar:150px;--gold:#e8873e}
-#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#1f2124,#18191b);border-top:1px solid #34373b}
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#121315;border-top:1px solid #00000033}
 .seg{display:flex;padding:4px;gap:4px;border-radius:24px;background:#111214;border:1px solid #303337}
 .seg button{height:36px;padding:0 18px;border:0;border-radius:18px;background:none;color:#a9adb3;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
 .seg button:hover{color:#fff}
@@ -82,23 +82,14 @@ const DEFS=`<defs>
 </defs>`;
 
 // ---------- the safe: frame (fixed), door (swings), inside (seen when it opens) ----------
-document.getElementById('scene').innerHTML=DEFS+`<rect width="${VW}" height="${VH}" fill="url(#frame)"/>${brushed(0,0,VW,VH,700,.12)}<rect x="36" y="58" width="930" height="1040" rx="22" fill="#2b2d30"/>`;
+document.getElementById('scene').innerHTML=`<defs><radialGradient id="spot" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#34363b"/><stop offset="1" stop-color="#141517"/></radialGradient></defs><rect x="-600" y="-400" width="2200" height="1900" fill="url(#spot)"/><rect x="-600" y="1010" width="2200" height="500" fill="#101113"/><line x1="-600" y1="1010" x2="1600" y2="1010" stroke="#2b2d31" stroke-width="2"/>`;
 const doorImg=svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" width="${VW*2}" height="${VH*2}">${DEFS}
-<rect x="44" y="66" width="914" height="1030" rx="18" fill="url(#door)"/>${brushed(44,66,914,1014,900,.14)}
-<rect x="44" y="66" width="914" height="1030" rx="18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-${[170,760].map(y=>`<g filter="url(#sh)"><rect x="888" y="${y}" width="112" height="86" rx="8" fill="url(#hinge)"/><rect x="968" y="${y-14}" width="32" height="114" rx="6" fill="url(#hinge)"/></g><line x1="888" y1="${y+43}" x2="968" y2="${y+43}" stroke="#4d5156" stroke-width="2"/>`).join('')}
-${screw(80,104)+screw(928,104)+screw(78,355)+screw(86,880,12)}
-<circle cx="${cx}" cy="${cy}" r="${R+14}" fill="#4b4f54" filter="url(#sh)"/><circle cx="${cx}" cy="${cy}" r="${R+8}" fill="url(#steelL)"/><circle cx="${cx}" cy="${cy}" r="${R+8}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-<g filter="url(#sh)"><rect x="64" y="872" width="200" height="190" rx="16" fill="url(#steelL)"/></g>${brushed(64,872,200,190,90,.15)}
-${screw(92,900,10)+screw(236,900,10)+screw(92,1034,10)+screw(236,1034,10)}
-<circle cx="164" cy="967" r="48" fill="url(#steelM)" stroke="#55595e" stroke-width="3"/><circle cx="164" cy="967" r="40" fill="url(#knob)" opacity=".8"/><circle cx="164" cy="953" r="10" fill="#141518"/><path d="M158 958h12l4 34h-20z" fill="#141518"/>
-<g filter="url(#sh)"><circle cx="830" cy="960" r="58" fill="url(#steelM)" stroke="#55595e" stroke-width="3"/><path d="M300 1000H808Q842 1000 842 966V950" fill="none" stroke="#9a9ea2" stroke-width="54" stroke-linecap="round"/></g>
-<rect x="410" y="976" width="330" height="48" rx="22" fill="url(#knurl)"/><rect x="410" y="976" width="330" height="16" rx="8" fill="#fff" opacity=".18"/><path d="M300 984H800" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></svg>`);
+<ellipse cx="${cx}" cy="1018" rx="380" ry="22" fill="#000" opacity=".55"/>
+<path d="M${cx-300} 1012L${cx} ${cy}L${cx+300} 1012" fill="none" stroke="#ff6a2b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M${cx-300} 1012L${cx} ${cy}L${cx+300} 1012" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round" transform="translate(-6 -2)"/>
+<rect x="${cx-340}" y="1004" width="80" height="16" rx="8" fill="#e85a1f"/><rect x="${cx+260}" y="1004" width="80" height="16" rx="8" fill="#e85a1f"/>
+<circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#0d0e10"/><circle cx="${cx}" cy="${cy}" r="${R+10}" fill="none" stroke="#ff6a2b" stroke-width="5"/></svg>`);
 const hamImg=doorImg;
-let bed='';for(let i=0;i<220;i++){const x=60+rnd()*880,y=1010+rnd()*60,w=8+rnd()*12;bed+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w/2}" ry="${(w/4).toFixed(1)}" fill="${['#c9ae7f','#a98c5c','#e0c89b'][i%3]}" opacity=".9" transform="rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
-const insideImg=svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" width="${VW}" height="${VH}">${DEFS}<rect x="44" y="66" width="914" height="1030" rx="10" fill="url(#cav)"/>
-<rect x="44" y="560" width="914" height="16" fill="#5a4a36"/><rect x="44" y="576" width="914" height="8" fill="#000" opacity=".4"/>
-${[0,1,2].map(i=>`<path d="M${600+i*80} 560l12 -32h56l12 32z" fill="#c9a043"/><path d="M${612+i*80} 528h56l-7 -7h-42z" fill="#e7c76d"/>`).join('')}${bed}</svg>`);
 // the hamster, warm cartoon with an outline as in the template
 const HAM=`<path d="M-82 2C-88 -30 -66 -58 -34 -64C-14 -84 30 -84 58 -66C86 -50 96 -12 88 22C84 44 70 56 50 58L-40 58C-66 58 -80 34 -82 2Z" fill="#c98f5a" stroke="#4a2a14" stroke-width="3.2" stroke-linejoin="round"/>
 <path d="M30 -76C56 -70 80 -50 88 -18C70 -44 50 -60 30 -66Z" fill="#a86d3c" opacity=".55"/>
@@ -119,9 +110,9 @@ const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,S=1,OX=0,OY=0;
 const pad2=i=>String(i).padStart(2,'0');
 const rings=[
- {count:12,r0:.855,r1:1,font:.1,big:.124,fill:['#3b3e43','#2c2f33','#202226'],ink:'#c9ccd0',cur:'#e6dccb',label:i=>String(i||12)},
- {count:60,r0:.655,r1:.855,font:.064,box:true,fill:['#c3c6c9','#a2a6aa','#7f8388'],ink:'#33363a',cur:'#f07a3a',label:pad2},
- {count:60,r0:.475,r1:.655,font:.057,box:true,fill:['#b2b5b9','#93979c','#73777c'],ink:'#33363a',cur:'#e2b45f',label:pad2}
+ {count:24,r0:.855,r1:1,font:.082,big:.124,fill:['#2c2e33','#25272b','#1d1f22'],ink:'#80848b',cur:'#ffffff',label:i=>String(i),rungs:'rgba(255,255,255,.05)',rungs2:120},
+ {count:60,r0:.655,r1:.855,font:.064,box:true,fill:['#35383d','#2e3135','#272a2e'],ink:'#9a9ea5',cur:'#ff6a2b',label:pad2},
+ {count:60,r0:.475,r1:.655,font:.057,box:true,fill:['#3f4247','#383b40','#313438'],ink:'#a9adb3',cur:'#ffd166',label:pad2}
 ];
 function paintRing(rg,inner){
  const pad=4,rr=rg.r1*R+pad,k=S*dpr,oc=document.createElement('canvas');
@@ -133,14 +124,15 @@ function paintRing(rg,inner){
  g.lineWidth=.8;for(let r=r0+3;r<r1-2;r+=3){g.strokeStyle=r3()<.5?`rgba(255,255,255,${(.12*r3()).toFixed(3)})`:`rgba(0,0,0,${(.12*r3()).toFixed(3)})`;g.beginPath();g.arc(0,0,r,0,TAU);g.stroke()}
  for(const r of [r0,r1]){g.lineWidth=2.5;g.strokeStyle='#2a2c30';g.beginPath();g.arc(0,0,r,0,TAU);g.stroke()}
  g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(0,1.5,r0,0,TAU);g.stroke();
+ if(rg.rungs){g.lineWidth=1.6*u;g.strokeStyle=rg.rungs;for(let i=0;i<rg.rungs2;i++){const a=i*TAU/rg.rungs2;g.beginPath();g.moveTo(Math.sin(a)*(r0+3),-Math.cos(a)*(r0+3));g.lineTo(Math.sin(a)*(r1-3),-Math.cos(a)*(r1-3));g.stroke()}}
  const plain=document.createElement('canvas');plain.width=plain.height=oc.width;plain.getContext('2d').drawImage(oc,0,0);
  g.font=`500 ${(rg.font*R).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=rg.ink;
  for(let i=0;i<rg.count;i++){const zero=i===0,five=rg.count===60&&i%5===0;
   g.save();g.rotate(i*step);
   g.strokeStyle=zero?rg.cur:'rgba(0,0,0,.35)';g.lineWidth=(zero?4:five?2:1)*u;g.beginPath();g.moveTo(0,-r1+2*u);g.lineTo(0,-r1+(zero?14:five?9:5)*u);g.stroke();
   g.translate(0,-rm+(rg.count===60?3*u:0));
-  if(zero){g.save();g.font=`700 ${(rg.font*R*1.08).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;g.fillStyle=rg.count===12?'#f07a3a':rg.cur;g.fillText(rg.label(i),0,0);g.restore()}
-  else if(five){g.save();g.font=`700 ${(rg.font*R).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;g.fillStyle='#1d1f22';g.fillText(rg.label(i),0,0);g.restore()}
+  if(zero){g.save();g.font=`700 ${(rg.font*R*1.08).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;g.fillStyle=rg.count===24?'#f07a3a':rg.cur;g.fillText(rg.label(i),0,0);g.restore()}
+  else if(five){g.save();g.font=`700 ${(rg.font*R).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;g.fillStyle='#e9ebee';g.fillText(rg.label(i),0,0);g.restore()}
   else g.fillText(rg.label(i),0,0);
   g.restore()}
  if(inner){ // the dark face inside the seconds ring turns with it
@@ -169,7 +161,7 @@ function drawRing(rg,value){
  ctx.save();ctx.rotate(-value*st);ctx.drawImage(plain,-rr,-rr,2*rr,2*rr);ctx.restore();
  const f=Math.floor(value),fr=value-f;
  if(rg.box){ // a small dark window; the ring's numbers pass through it
-  rrect(-bw/2,-rm-bh/2,bw,bh,6);ctx.fillStyle='#26282c';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#16171a';ctx.stroke();
+  rrect(-bw/2,-rm-bh/2,bw,bh,6);ctx.fillStyle='#0f1012';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#16171a';ctx.stroke();
   ctx.save();rrect(-bw/2+2,-rm-bh/2+2,bw-4,bh-4,5);ctx.clip();
   ctx.font=`600 ${(fs*1.35).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=rg.cur;
   for(const i of fr>.001?[f,f+1]:[f]){const idx=((i%rg.count)+rg.count)%rg.count;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,i===f?1-fr*1.6:fr*1.6-.6));ctx.rotate((i-value)*st);ctx.fillText(rg.label(idx),0,-rm+1);ctx.restore()}
@@ -178,7 +170,7 @@ function drawRing(rg,value){
  }else{
   ctx.font=`500 ${(rg.big*R).toFixed(1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=rg.cur;
   for(const [i,al] of [[f,1-fr],[f+1,fr]]){if(al<.01)continue;const idx=((i%rg.count)+rg.count)%rg.count;
-   ctx.save();ctx.rotate((i-value)*st);ctx.globalAlpha=Math.min(1,al);ctx.fillText(rg.count===12&&idx===0&&mode!=='clock'?'0':rg.label(idx),0,-rm);ctx.restore()}
+   ctx.save();ctx.rotate((i-value)*st);ctx.globalAlpha=Math.min(1,al);ctx.fillText(rg.label(idx),0,-rm);ctx.restore()}
  }
  ctx.restore();
 }
@@ -188,11 +180,11 @@ const RUN={x:cx+6,y:cy+WI-84*HK};            // hamster body anchor (feet on the
 let wheelA=0,wheelLast=0,stride=0;
 function wheelBack(){
  // solid back plate with holes, turning with the wheel so the motion reads
- const g=ctx.createRadialGradient(cx-40,cy-50,20,cx,cy,WR);g.addColorStop(0,'#55595f');g.addColorStop(1,'#2a2c30');
+ const g=ctx.createRadialGradient(cx-40,cy-50,20,cx,cy,WR);g.addColorStop(0,'#2f3237');g.addColorStop(1,'#1a1b1e');
  ctx.fillStyle='#151618';ctx.beginPath();ctx.arc(cx,cy,WR+6,0,TAU);ctx.fill();
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,WI,0,TAU);ctx.fill();
  ctx.save();ctx.translate(cx,cy);ctx.rotate(wheelA);
- ctx.fillStyle='#1b1c1f';for(let i=0;i<8;i++){const a=i*TAU/8;ctx.beginPath();ctx.ellipse(Math.cos(a)*WI*.62,Math.sin(a)*WI*.62,WI*.16,WI*.1,a,0,TAU);ctx.fill()}
+ ctx.fillStyle='#0b0c0d';for(let i=0;i<8;i++){const a=i*TAU/8;ctx.beginPath();ctx.ellipse(Math.cos(a)*WI*.62,Math.sin(a)*WI*.62,WI*.16,WI*.1,a,0,TAU);ctx.fill()}
  ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=2;for(let r=WI*.3;r<WI;r+=WI*.18){ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.stroke()}
  ctx.restore();
  // axle and hub
@@ -203,8 +195,8 @@ function wheelBack(){
 function wheelFront(){
  // the rim: a band with rungs, the surface the hamster runs on
  ctx.save();ctx.translate(cx,cy);
- ctx.lineWidth=WR-WI;ctx.strokeStyle='#8d9196';ctx.beginPath();ctx.arc(0,0,(WR+WI)/2,0,TAU);ctx.stroke();
- ctx.rotate(wheelA);ctx.strokeStyle='#4b4e53';ctx.lineWidth=3;
+ ctx.lineWidth=WR-WI;ctx.strokeStyle='#ff6a2b';ctx.beginPath();ctx.arc(0,0,(WR+WI)/2,0,TAU);ctx.stroke();
+ ctx.rotate(wheelA);ctx.strokeStyle='#8a3a14';ctx.lineWidth=3;
  for(let i=0;i<72;i++){const a=i*TAU/72;ctx.beginPath();ctx.moveTo(Math.cos(a)*(WI+2),Math.sin(a)*(WI+2));ctx.lineTo(Math.cos(a)*(WR-2),Math.sin(a)*(WR-2));ctx.stroke()}
  ctx.restore();
  ctx.lineWidth=3;ctx.strokeStyle='#c9ccd0';ctx.beginPath();ctx.arc(cx,cy,WR-1,Math.PI*1.05,Math.PI*1.7);ctx.stroke();
@@ -273,37 +265,34 @@ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function startShow(force){
  if(show||(calm.matches&&!force))return;
  show={t0:performance.now()};
- if(soundOn&&ac){const at=ac.currentTime+.02;snd.thud(at);snd.creak(at+.25,1.1);for(let i=0;i<10;i++)snd.patter(at+1.55+i*.2);snd.creak(at+3.95,1.1);snd.thud(at+5.05)}
+ if(soundOn&&ac){const at=ac.currentTime+.02;snd.squeak(at);for(let i=0;i<20;i++)snd.patter(at+.5+i*.2);snd.squeak(at+4.7)}
+}
+function runner(x,y,sc,cyc){ // the hamster sprinting across the floor
+ ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,62,70,6,0,0,TAU);ctx.fill();
+ ctx.lineCap='round';
+ for(const [bx,ph] of [[48,.1],[-56,0],[68,.6],[-32,.5]]){const q=(cyc+ph)%1,dx=Math.cos(q*TAU)*24,dy=Math.min(0,Math.sin(q*TAU))*16;
+  ctx.beginPath();ctx.moveTo(bx*.8,40);ctx.lineTo(bx+dx,58+dy);ctx.lineWidth=11;ctx.strokeStyle='#9a6234';ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle='#4a2a14';ctx.fillStyle='#f4d6c9';ctx.beginPath();ctx.ellipse(bx+dx-3,60+dy,10,5,0,0,TAU);ctx.fill();ctx.stroke()}
+ const s=1+.07*Math.sin(cyc*TAU);ctx.scale(s,2-s);ctx.drawImage(runImg,-100,-95,200,165);
+ ctx.restore();
 }
 function render(vals,t){
- let k=1,ph=0;
- if(show){ph=performance.now()-show.t0;
-  if(ph<300)k=1;else if(ph<1400)k=1-.86*ease((ph-300)/1100);else if(ph<4000)k=.14;else if(ph<5100)k=.14+.86*ease((ph-4000)/1100);else{show=null;k=1}}
- if(k<1){
-  if(insideImg.naturalWidth)ctx.drawImage(insideImg,0,0,VW,VH);
- }
- ctx.save();
- if(k<1){ctx.translate(HINGE,0);ctx.transform(k,.07*(1-k),0,1,0,0);ctx.translate(-HINGE,0)}
  if(doorImg.naturalWidth)ctx.drawImage(doorImg,0,0,VW,VH);
- drawDial(vals,t,false);
- if(k<1){ctx.fillStyle=`rgba(0,0,0,${(.45*(1-k)).toFixed(3)})`;ctx.fillRect(44,66,914,1030)}
- ctx.restore();
- if(k<1){ // door edge
-  const xe=HINGE+(44-HINGE)*k,ye=.07*(1-k)*(44-HINGE);
-  ctx.fillStyle='#3c4045';ctx.beginPath();ctx.moveTo(xe,66+ye);ctx.lineTo(xe-34*(1-k),70+ye);ctx.lineTo(xe-34*(1-k),1092+ye);ctx.lineTo(xe,1096+ye);ctx.closePath();ctx.fill();
- }
- if(show&&ph>1500&&ph<3900&&runImg.naturalWidth){ // the sprint
-  const p=(ph-1500)/2400,x=560-p*900,hop=Math.abs(Math.sin(p*TAU*5))*22,y=1000-hop,sc=1.2+p*.6;
-  ctx.save();ctx.translate(x,y);ctx.scale(sc*1.12,sc*.92);
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,60+hop/sc,70,7,0,0,TAU);ctx.fill();
-  const cyc=p*30;ctx.fillStyle='#f4d6c9';ctx.strokeStyle='#4a2a14';ctx.lineWidth=2;
-  for(const [bx,ph2] of [[-58,0],[-20,.5],[50,.25],[74,.75]]){const q=(cyc+ph2)%1,dx=Math.cos(q*TAU)*14,dy=Math.max(0,Math.sin(q*TAU))*-10;ctx.beginPath();ctx.ellipse(bx+dx,54+dy,10,5,0,0,TAU);ctx.fill();ctx.stroke()}
-  ctx.drawImage(runImg,-100,-95,200,165);
-  ctx.restore();
-  ctx.fillStyle='rgba(216,203,180,.25)';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(x+120*sc+i*26,1050-i*6,(10+i*6)*(1-p*.5),0,TAU);ctx.fill()}
- }
+ let ph=-1;if(show){ph=performance.now()-show.t0;if(ph>5200){show=null;ph=-1}}
+ drawDial(vals,t,ph>=0);
+ if(ph<0||!runImg.naturalWidth)return;
+ // jump out of the wheel, a lap across the floor out to the left, back in from the right, hop back in
+ const x0=-OX/S-160,x1=(W-OX)/S+160,sc=.62,fy=1010-62*sc,sy=cy+WI-62*sc,cyc=ph/170;
+ let x,y;
+ if(ph<500){const p=ph/500;x=cx-70*p;y=sy+(fy-sy)*p-Math.sin(p*Math.PI)*90}
+ else if(ph<2600){const p=(ph-500)/2100;x=cx-70+(x0-cx+70)*p;y=fy-Math.abs(Math.sin(cyc*Math.PI))*8}
+ else if(ph<4600){const p=(ph-2600)/2000;x=x1+(cx+60-x1)*p;y=fy-Math.abs(Math.sin(cyc*Math.PI))*8}
+ else{const p=(ph-4600)/600;x=cx+60-60*p;y=fy+(sy-fy)*p-Math.sin(p*Math.PI)*110}
+ runner(x,y,sc,cyc);
+ if(ph>500&&ph<4600){ctx.fillStyle='rgba(200,200,210,.12)';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(x+70+i*24,1004-i*5,8+i*5,0,TAU);ctx.fill()}}
 }
-// a click on the hamster on the dial opens the safe too
+// a click on the wheel lets the hamster out too
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-OX)/S,y=(e.clientY-r.top-OY)/S;
  if(Math.hypot(x-cx,y-cy)<WR){wakeAudio();startShow()}});
 
@@ -403,18 +392,18 @@ function frame(t){
  const realTag=h+':'+p2(m);
  let vals,key,isMinute=false,isHour=false,running=true;
  if(mode==='clock'){
-  vals={s:jump(s,ms),m:jump(m,s*1000+ms),h:jump(h%12,(m*60+s)*1000+ms)};
+  vals={s:jump(s,ms),m:jump(m,s*1000+ms),h:jump(h,(m*60+s)*1000+ms)};
   key='c'+s;isMinute=s===0;isHour=s===0&&m===0;
  }else if(mode==='stopwatch'){
   const E=swElapsed(),tot=Math.floor(E/1000),since=sw.run?E%1000:1e9;running=sw.run;
-  vals={s:jump(tot%60,since),m:jump(Math.floor(tot/60)%60,(tot%60)*1000+since),h:jump(Math.floor(tot/3600)%12,(tot%3600)*1000+since),tag:realTag};
+  vals={s:jump(tot%60,since),m:jump(Math.floor(tot/60)%60,(tot%60)*1000+since),h:jump(Math.floor(tot/3600)%24,(tot%3600)*1000+since),tag:realTag};
   key='w'+tot;isMinute=tot>0&&tot%60===0;
   if(liveEl)liveEl.textContent=fmt(tot,false)+','+Math.floor(E%1000/100);
  }else{
   let Rm=tmLeft();
   if(tm.run&&Rm<=0){tm.run=false;tm.left=0;tm.done=true;renderCtl();wakeAudio();if(ac)snd.alarm(ac.currentTime+.02);deskBadge('Fertig')}
   const tot=Math.ceil(Rm/1000),since=tm.run?(1000-Rm%1000)%1000:1e9;running=tm.run;
-  vals={s:jumpDown(tot%60,since),m:jumpDown(Math.floor(tot/60)%60,(59-tot%60)*1000+since),h:jumpDown(Math.floor(tot/3600)%12,(3599-tot%3600)*1000+since),dir:-1,tag:realTag};
+  vals={s:jumpDown(tot%60,since),m:jumpDown(Math.floor(tot/60)%60,(59-tot%60)*1000+since),h:jumpDown(Math.floor(tot/3600)%24,(3599-tot%3600)*1000+since),dir:-1,tag:realTag};
   key='t'+tot;isMinute=tot%60===0&&tot>0;
   if(liveEl)liveEl.textContent='noch '+fmt(tot,false);
  }
@@ -442,10 +431,10 @@ function drawIcon(px){
  const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d');
  const side=2*(R+44),k=px/side;
  g.beginPath();g.roundRect?g.roundRect(0,0,px,px,px*.2):g.rect(0,0,px,px);g.clip();
- g.scale(k,k);g.translate(-(cx-side/2),-(cy-side/2));
+ g.fillStyle='#1b1c1f';g.fillRect(0,0,px,px);g.scale(k,k);g.translate(-(cx-side/2),-(cy-side/2));
  const keep=ctx;ctx=g;
  if(doorImg.naturalWidth)g.drawImage(doorImg,0,0,VW,VH);
- const now=new Date();drawDial({h:now.getHours()%12,m:now.getMinutes(),s:now.getSeconds()},1000,false);
+ const now=new Date();drawDial({h:now.getHours(),m:now.getMinutes(),s:now.getSeconds()},1000,false);
  ctx=keep;return c.toDataURL('image/png');
 }
 (async()=>{
@@ -454,7 +443,7 @@ function drawIcon(px){
  if(!desktop)return;
  if(desktop.app&&desktop.window){ // running as the installed app
   document.body.classList.add('app');deskRef=desktop;
-  desktop.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:36,width:760,height:800,minWidth:420,minHeight:560,backgroundColor:'#2a2c2f'}).catch(()=>{});
+  desktop.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:36,width:760,height:800,minWidth:420,minHeight:560,backgroundColor:'#141517'}).catch(()=>{});
   const setIcon=()=>{let url=drawIcon(512);if(url.length>340000)url=drawIcon(256);desktop.app.dock.setIcon(url).catch(()=>{})};
   const ready=()=>document.fonts?document.fonts.load('500 16px "Barlow Condensed"').then(setIcon,setIcon):setIcon();
   if(hamImg.complete&&hamImg.naturalWidth)ready();else hamImg.addEventListener('load',ready,{once:true});
